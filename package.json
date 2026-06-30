@@ -4,10 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "description": "A premium single-page React website for Dhanroochi Intimate Fashion Limited.",
+  "homepage": "https://patelservices537-rgb.github.io/dhanroochi",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.8",
