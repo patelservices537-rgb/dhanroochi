@@ -7,7 +7,7 @@ export default function SectionDivider({ tone = "dark" }) {
     gsap.from(".divider-pattern", {
       xPercent: -35,
       opacity: 0,
-      scrollTrigger: { trigger: ref.current, start: "top 88%", end: "top 55%", scrub: 1 },
+      scrollTrigger: { trigger: ref.current, start: "top 88%", end: "top 55%", scrub: 0.45 },
     });
   });
   return (

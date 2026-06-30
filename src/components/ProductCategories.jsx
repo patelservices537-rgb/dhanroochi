@@ -33,7 +33,8 @@ export default function ProductCategories() {
             start: "top top",
             end: () => `+=${distance()}`,
             pin: true,
-            scrub: 1.2,
+            scrub: 0.7,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });

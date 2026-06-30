@@ -17,7 +17,7 @@ export default function Testimonials() {
     gsap.from(".trust-heading", {
       clipPath: "inset(0 0 100% 0)",
       opacity: 0,
-      scrollTrigger: { trigger: rootRef.current, start: "top 72%", end: "top 38%", scrub: 1 },
+      scrollTrigger: { trigger: rootRef.current, start: "top 72%", end: "top 38%", scrub: 0.55 },
     });
     gsap.from(".trust-badge", {
       opacity: 0,

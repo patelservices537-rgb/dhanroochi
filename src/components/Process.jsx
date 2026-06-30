@@ -15,19 +15,19 @@ export default function Process() {
     gsap.from(".process-thread", {
       scaleY: 0,
       transformOrigin: "top",
-      scrollTrigger: { trigger: rootRef.current, start: "top 65%", end: "bottom 45%", scrub: 1 },
+      scrollTrigger: { trigger: rootRef.current, start: "top 65%", end: "bottom 45%", scrub: 0.55 },
     });
     gsap.from(".process-step:nth-child(odd)", {
       x: -70,
       opacity: 0,
       stagger: 0.18,
-      scrollTrigger: { trigger: rootRef.current, start: "top 70%", end: "bottom 45%", scrub: 1.2 },
+      scrollTrigger: { trigger: rootRef.current, start: "top 70%", end: "bottom 45%", scrub: 0.6 },
     });
     gsap.from(".process-step:nth-child(even)", {
       x: 70,
       opacity: 0,
       stagger: 0.18,
-      scrollTrigger: { trigger: rootRef.current, start: "top 70%", end: "bottom 45%", scrub: 1.2 },
+      scrollTrigger: { trigger: rootRef.current, start: "top 70%", end: "bottom 45%", scrub: 0.6 },
     });
   });
 

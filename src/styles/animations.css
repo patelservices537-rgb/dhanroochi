@@ -1,11 +1,9 @@
 @keyframes clothBreath {
   0% {
     transform: scale(1) translate3d(-1%, -1%, 0);
-    filter: saturate(1);
   }
   100% {
     transform: scale(1.08) translate3d(1%, 1%, 0);
-    filter: saturate(1.2);
   }
 }
 
@@ -30,5 +28,61 @@
   }
   to {
     transform: translate3d(18px, -110vh, 0);
+  }
+}
+
+@keyframes silkLightTravel {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+}
+
+@keyframes brocadeDrift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 140px 0, 0 90px, 0 0;
+  }
+}
+
+@keyframes mandalaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes swatchFloat {
+  0% {
+    transform: translate3d(-4px, 8px, 0) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(6px, -8px, 0) rotate(2deg);
+  }
+}
+
+@keyframes fabricScan {
+  0% {
+    transform: translate3d(-14%, -10%, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) rotate(1deg);
+  }
+  100% {
+    transform: translate3d(14%, 10%, 0) rotate(0deg);
+  }
+}
+
+@keyframes sampleBreathe {
+  from {
+    transform: scale(0.94) rotate(-1deg);
+    opacity: 0.62;
+  }
+  to {
+    transform: scale(1.03) rotate(1deg);
+    opacity: 0.94;
   }
 }

@@ -13,7 +13,7 @@ export default function BrandStory() {
 
   useScrollTrigger(rootRef, (gsap) => {
     const timeline = gsap.timeline({
-      scrollTrigger: { trigger: rootRef.current, start: "top 72%", end: "bottom 35%", scrub: 1.4 },
+      scrollTrigger: { trigger: rootRef.current, start: "top 72%", end: "bottom 35%", scrub: 0.6 },
     });
     timeline
       .from(".story-mask", { scaleY: 0, transformOrigin: "center", duration: 1 })

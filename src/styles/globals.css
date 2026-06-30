@@ -1,10 +1,17 @@
 :root {
   --maroon: #4a0e0e;
+  --oxblood: #2a0709;
+  --ruby: #741a22;
   --gold: #c9a84c;
+  --antique-gold: #9f7d2e;
   --ivory: #f8f0e3;
+  --pearl: #fff9ef;
   --navy: #0d1b3e;
+  --indigo: #17235c;
+  --emerald: #0d3b36;
   --saffron: #e07b39;
   --champagne: #e8d5a3;
+  --rose: #b56b72;
   --silver: #a8a9ad;
   --ink: #241313;
   --display: "Cormorant Garamond", Georgia, serif;
@@ -26,8 +33,9 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    repeating-linear-gradient(0deg, rgba(74, 14, 14, 0.04) 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(90deg, rgba(201, 168, 76, 0.08) 0 1px, transparent 1px 11px),
+    radial-gradient(ellipse at 14% 10%, rgba(116, 26, 34, 0.18), transparent 34rem),
+    radial-gradient(ellipse at 88% 4%, rgba(13, 59, 54, 0.16), transparent 32rem),
+    linear-gradient(118deg, rgba(255, 249, 239, 0.92), rgba(232, 213, 163, 0.32) 46%, rgba(255, 249, 239, 0.9)),
     var(--ivory);
   font-family: var(--body);
   overflow-x: hidden;
@@ -39,11 +47,27 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.18;
+  opacity: 0.28;
   background-image:
-    linear-gradient(115deg, transparent 0 38%, rgba(255, 255, 255, 0.22) 45%, transparent 52%),
-    radial-gradient(circle at 30% 20%, rgba(201, 168, 76, 0.15), transparent 18rem);
+    radial-gradient(ellipse at 24% 18%, rgba(255, 255, 255, 0.52), transparent 22rem),
+    radial-gradient(ellipse at 70% 78%, rgba(201, 168, 76, 0.2), transparent 24rem),
+    linear-gradient(112deg, transparent 0 32%, rgba(255, 255, 255, 0.18) 42%, transparent 55%);
   mix-blend-mode: soft-light;
+  animation: silkLightTravel 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255, 249, 239, 0.42), transparent 42%),
+    radial-gradient(ellipse at 50% 110%, rgba(74, 14, 14, 0.16), transparent 38%),
+    linear-gradient(96deg, transparent, rgba(201, 168, 76, 0.12) 48%, transparent 62%);
 }
 
 a {
@@ -95,9 +119,9 @@ select {
 .section-dark {
   color: var(--ivory);
   background:
-    radial-gradient(circle at 16% 10%, rgba(201, 168, 76, 0.18), transparent 18rem),
-    repeating-linear-gradient(45deg, rgba(201, 168, 76, 0.04) 0 2px, transparent 2px 18px),
-    var(--navy);
+    radial-gradient(circle at 16% 10%, rgba(201, 168, 76, 0.22), transparent 18rem),
+    radial-gradient(circle at 86% 18%, rgba(13, 59, 54, 0.42), transparent 20rem),
+    linear-gradient(135deg, var(--navy), var(--oxblood));
 }
 
 .eyebrow {
@@ -187,8 +211,9 @@ p {
   display: grid;
   place-items: center;
   background:
-    repeating-linear-gradient(90deg, rgba(201, 168, 76, 0.06) 0 1px, transparent 1px 9px),
-    var(--maroon);
+    radial-gradient(circle at 50% 45%, rgba(201, 168, 76, 0.18), transparent 22rem),
+    linear-gradient(110deg, transparent, rgba(255, 249, 239, 0.1), transparent),
+    linear-gradient(135deg, var(--oxblood), var(--ruby), var(--navy));
   color: var(--gold);
   overflow: hidden;
 }
@@ -223,7 +248,7 @@ p {
   position: absolute;
   inset: 0;
   background:
-    repeating-linear-gradient(90deg, rgba(248, 240, 227, 0.18) 0 2px, transparent 2px 10px),
+    radial-gradient(ellipse at center, rgba(248, 240, 227, 0.24), transparent 44%),
     linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.34), transparent);
   transform: translateX(-110%);
 }
@@ -244,15 +269,19 @@ p {
 
 .hero-canvas {
   z-index: 0;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .hero-css-cloth {
   opacity: 0;
   background:
-    radial-gradient(circle at 40% 20%, rgba(201, 168, 76, 0.35), transparent 22rem),
-    repeating-linear-gradient(115deg, rgba(201, 168, 76, 0.16) 0 2px, transparent 2px 13px),
-    linear-gradient(135deg, var(--maroon), var(--navy));
+    radial-gradient(circle at 40% 20%, rgba(201, 168, 76, 0.36), transparent 22rem),
+    radial-gradient(circle at 70% 62%, rgba(13, 59, 54, 0.45), transparent 20rem),
+    linear-gradient(112deg, transparent 0 24%, rgba(255, 249, 239, 0.16) 42%, transparent 58%),
+    linear-gradient(135deg, var(--oxblood), var(--indigo) 48%, var(--emerald));
   animation: clothBreath 9s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-content {
@@ -317,8 +346,11 @@ p {
 }
 
 .brand-story,
+.royal-unfurl,
+.content-palace,
 .products,
 .process,
+.visual-atelier,
 .features,
 .testimonials,
 .contact {
@@ -330,7 +362,9 @@ p {
 .story-mask {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(74, 14, 14, 0.28), transparent 55%, rgba(201, 168, 76, 0.08));
+  background:
+    radial-gradient(ellipse at 24% 22%, rgba(201, 168, 76, 0.16), transparent 24rem),
+    linear-gradient(180deg, rgba(42, 7, 9, 0.42), transparent 55%, rgba(201, 168, 76, 0.08));
 }
 
 .story-grid {
@@ -392,9 +426,219 @@ p {
   opacity: 0.8;
 }
 
+.royal-unfurl {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  color: var(--pearl);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.28), transparent 34%),
+    radial-gradient(circle at 12% 72%, rgba(181, 107, 114, 0.2), transparent 18rem),
+    linear-gradient(132deg, var(--oxblood), var(--indigo) 52%, var(--emerald));
+  perspective: 1600px;
+  transform: translateZ(0);
+}
+
+.royal-unfurl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 22%, rgba(255, 249, 239, 0.18), transparent 20rem),
+    radial-gradient(ellipse at 74% 70%, rgba(201, 168, 76, 0.13), transparent 22rem),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.24));
+  animation: brocadeDrift 22s ease-in-out infinite alternate;
+}
+
+.silk-roll {
+  position: absolute;
+  left: 50%;
+  width: min(1180px, 92vw);
+  height: 116px;
+  border: 1px solid rgba(201, 168, 76, 0.42);
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse at center, rgba(255, 249, 239, 0.24), transparent 36%),
+    linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.22), transparent),
+    linear-gradient(180deg, var(--ruby), var(--oxblood) 42%, #130305);
+  box-shadow: inset 0 18px 28px rgba(255, 255, 255, 0.1), inset 0 -26px 36px rgba(0, 0, 0, 0.38), 0 30px 90px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+
+.silk-roll.top {
+  top: 5vh;
+}
+
+.silk-roll.bottom {
+  bottom: 5vh;
+}
+
+.zari-path {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--pearl), var(--gold), transparent);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.75);
+}
+
+.path-a {
+  top: 28%;
+}
+
+.path-b {
+  bottom: 30%;
+}
+
+.unfurl-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.unfurl-heading h2 {
+  max-width: 740px;
+}
+
+.unfurl-panels {
+  display: grid;
+  gap: 1rem;
+}
+
+.unfurl-panel {
+  position: relative;
+  padding: 1.35rem 1.35rem 1.35rem 4.7rem;
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  background:
+    linear-gradient(135deg, rgba(255, 249, 239, 0.1), rgba(255, 249, 239, 0.035)),
+    radial-gradient(ellipse at 0% 0%, rgba(201, 168, 76, 0.12), transparent 16rem);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.unfurl-panel span {
+  position: absolute;
+  left: 1.1rem;
+  top: 1.3rem;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background:
+    conic-gradient(from 45deg, transparent, rgba(201, 168, 76, 0.9), transparent 38%, rgba(248, 240, 227, 0.7), transparent 68%),
+    var(--maroon);
+  animation: mandalaSpin 12s linear infinite;
+}
+
+.content-palace {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(116, 26, 34, 0.12), transparent 18rem),
+    radial-gradient(circle at 82% 6%, rgba(13, 59, 54, 0.14), transparent 20rem),
+    linear-gradient(180deg, var(--pearl), var(--ivory));
+}
+
+.palace-frame {
+  margin-top: 2.2rem;
+  border: 1px solid rgba(74, 14, 14, 0.16);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(232, 213, 163, 0.22)),
+    radial-gradient(ellipse at 20% 0%, rgba(255, 249, 239, 0.72), transparent 24rem);
+  box-shadow: 0 30px 90px rgba(74, 14, 14, 0.12);
+}
+
+.room-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid rgba(74, 14, 14, 0.16);
+}
+
+.room-tab {
+  min-height: 62px;
+  border: 0;
+  border-right: 1px solid rgba(74, 14, 14, 0.12);
+  color: var(--maroon);
+  background: transparent;
+  font-family: var(--label);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.room-tab.is-active {
+  color: var(--pearl);
+  background: linear-gradient(135deg, var(--oxblood), var(--emerald));
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+.room-content {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.room-content h3 {
+  color: var(--maroon);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 0.95;
+}
+
+.room-visual {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 249, 239, 0.42), transparent 8rem),
+    linear-gradient(135deg, var(--ruby), var(--indigo) 58%, var(--emerald));
+}
+
+.room-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 28% 20%, rgba(255, 249, 239, 0.28), transparent 8rem),
+    linear-gradient(118deg, transparent, rgba(201, 168, 76, 0.14), transparent);
+  mix-blend-mode: screen;
+}
+
+.woven-sample {
+  position: absolute;
+  border: 1px solid rgba(201, 168, 76, 0.62);
+  background:
+    radial-gradient(ellipse at 28% 24%, rgba(255, 249, 239, 0.22), transparent 8rem),
+    linear-gradient(135deg, rgba(255, 249, 239, 0.12), rgba(0, 0, 0, 0.2));
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.28);
+  animation: swatchFloat 7s ease-in-out infinite alternate;
+}
+
+.sample-a {
+  inset: 12% 36% 42% 10%;
+}
+
+.sample-b {
+  inset: 34% 12% 18% 42%;
+  animation-delay: -2s;
+}
+
+.sample-c {
+  inset: 58% 48% 8% 18%;
+  animation-delay: -4s;
+}
+
 .products {
   background:
-    repeating-linear-gradient(0deg, rgba(74, 14, 14, 0.05) 0 1px, transparent 1px 10px),
+    radial-gradient(circle at 80% 12%, rgba(13, 59, 54, 0.13), transparent 18rem),
+    linear-gradient(128deg, rgba(255, 249, 239, 0.88), rgba(232, 213, 163, 0.24) 52%, rgba(255, 249, 239, 0.96)),
     var(--ivory);
 }
 
@@ -435,8 +679,10 @@ p {
   color: var(--ivory);
   background:
     var(--pattern),
-    linear-gradient(160deg, var(--maroon), var(--navy));
+    radial-gradient(circle at 30% 16%, rgba(255, 249, 239, 0.16), transparent 8rem),
+    linear-gradient(160deg, var(--oxblood), var(--indigo) 58%, var(--emerald));
   transform-style: preserve-3d;
+  backface-visibility: hidden;
   transition: transform 0.36s ease, box-shadow 0.36s ease;
 }
 
@@ -456,7 +702,8 @@ p {
 
 .process {
   background:
-    repeating-linear-gradient(135deg, rgba(13, 27, 62, 0.04) 0 2px, transparent 2px 14px),
+    radial-gradient(circle at 10% 80%, rgba(224, 123, 57, 0.12), transparent 16rem),
+    linear-gradient(118deg, rgba(255, 249, 239, 0.94), rgba(232, 213, 163, 0.2), rgba(255, 249, 239, 0.9)),
     var(--ivory);
 }
 
@@ -480,7 +727,80 @@ p {
   width: min(470px, 46%);
   padding: 1.5rem;
   border-left: 3px solid var(--gold);
-  background: rgba(255, 255, 255, 0.38);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(232, 213, 163, 0.24)),
+    radial-gradient(ellipse at 20% 0%, rgba(201, 168, 76, 0.14), transparent 14rem);
+  box-shadow: 0 20px 50px rgba(74, 14, 14, 0.08);
+}
+
+.visual-atelier {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(116, 26, 34, 0.16), transparent 18rem),
+    linear-gradient(180deg, var(--ivory), var(--pearl));
+}
+
+.atelier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2.6rem;
+}
+
+.atelier-card {
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid rgba(74, 14, 14, 0.14);
+  background: rgba(255, 249, 239, 0.62);
+  box-shadow: 0 24px 70px rgba(74, 14, 14, 0.1);
+  will-change: transform, opacity;
+}
+
+.animated-swatch {
+  position: relative;
+  min-height: 250px;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.48);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 249, 239, 0.32), transparent 7rem),
+    linear-gradient(135deg, var(--ruby), var(--indigo));
+}
+
+.animated-swatch::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(ellipse at 30% 28%, rgba(255, 249, 239, 0.18), transparent 10rem),
+    radial-gradient(ellipse at 72% 70%, rgba(201, 168, 76, 0.16), transparent 12rem),
+    linear-gradient(120deg, transparent 20%, rgba(255, 249, 239, 0.45), transparent 48%);
+  animation: fabricScan 7s ease-in-out infinite;
+}
+
+.animated-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 1px solid rgba(201, 168, 76, 0.68);
+  background:
+    radial-gradient(circle, rgba(201, 168, 76, 0.46) 0 2px, transparent 3px),
+    transparent;
+  background-size: 22px 22px;
+  animation: sampleBreathe 5s ease-in-out infinite alternate;
+}
+
+.swatch-2 {
+  background: linear-gradient(135deg, var(--emerald), var(--oxblood));
+}
+
+.swatch-3 {
+  background: linear-gradient(135deg, var(--indigo), var(--ruby) 70%, var(--antique-gold));
+}
+
+.swatch-4 {
+  background: linear-gradient(135deg, #241313, var(--emerald), var(--gold));
 }
 
 .process-step:nth-child(odd) {
@@ -504,7 +824,7 @@ p {
   padding: 1.5rem;
   border: 1px solid rgba(201, 168, 76, 0.35);
   background:
-    repeating-linear-gradient(90deg, rgba(248, 240, 227, 0.06) 0 1px, transparent 1px 9px),
+    radial-gradient(circle at 18% 20%, rgba(201, 168, 76, 0.12), transparent 8rem),
     rgba(248, 240, 227, 0.07);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
@@ -517,9 +837,9 @@ p {
 .testimonials {
   color: var(--ivory);
   background:
-    radial-gradient(circle at 75% 25%, rgba(201, 168, 76, 0.2), transparent 19rem),
-    repeating-radial-gradient(circle at center, rgba(201, 168, 76, 0.07) 0 2px, transparent 2px 26px),
-    var(--maroon);
+    radial-gradient(circle at 75% 25%, rgba(201, 168, 76, 0.24), transparent 19rem),
+    radial-gradient(circle at 15% 70%, rgba(13, 59, 54, 0.34), transparent 18rem),
+    linear-gradient(135deg, var(--oxblood), var(--maroon));
 }
 
 .testimonial-card {
@@ -558,8 +878,9 @@ p {
 
 .contact {
   background:
-    linear-gradient(90deg, rgba(248, 240, 227, 0.95), rgba(232, 213, 163, 0.48)),
-    repeating-linear-gradient(90deg, rgba(74, 14, 14, 0.06) 0 1px, transparent 1px 10px);
+    radial-gradient(circle at 86% 18%, rgba(13, 59, 54, 0.12), transparent 18rem),
+    linear-gradient(90deg, rgba(248, 240, 227, 0.96), rgba(232, 213, 163, 0.48)),
+    radial-gradient(ellipse at 12% 80%, rgba(181, 107, 114, 0.12), transparent 18rem);
 }
 
 .contact-watermark {
@@ -589,7 +910,7 @@ p {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid rgba(74, 14, 14, 0.2);
   background:
-    repeating-linear-gradient(0deg, rgba(201, 168, 76, 0.1) 0 1px, transparent 1px 12px),
+    radial-gradient(ellipse at 18% 8%, rgba(201, 168, 76, 0.16), transparent 14rem),
     rgba(248, 240, 227, 0.7);
 }
 
@@ -648,8 +969,9 @@ p {
   text-align: center;
   color: var(--champagne);
   background:
-    repeating-linear-gradient(90deg, rgba(201, 168, 76, 0.08) 0 1px, transparent 1px 18px),
-    var(--navy);
+    radial-gradient(circle at 50% 0%, rgba(201, 168, 76, 0.18), transparent 18rem),
+    linear-gradient(112deg, rgba(255, 249, 239, 0.05), transparent 32%, rgba(201, 168, 76, 0.08), transparent 68%),
+    linear-gradient(135deg, var(--navy), var(--oxblood));
   overflow: hidden;
 }
 
@@ -681,12 +1003,16 @@ p {
   background: var(--ivory);
 }
 
+.section-divider.jewel {
+  background: var(--oxblood);
+}
+
 .divider-pattern {
   height: 100%;
   width: 130%;
   background:
     linear-gradient(45deg, transparent 35%, var(--gold) 35% 45%, transparent 45% 55%, var(--gold) 55% 65%, transparent 65%),
-    linear-gradient(90deg, var(--maroon), var(--gold), var(--navy));
+    linear-gradient(90deg, var(--oxblood), var(--gold), var(--emerald), var(--indigo));
   background-size: 48px 38px, 100% 100%;
 }
 
@@ -754,6 +1080,11 @@ p {
 }
 
 @media (max-width: 1279px) {
+  .unfurl-layout,
+  .room-content {
+    grid-template-columns: 1fr;
+  }
+
   .product-track {
     width: min(1180px, calc(100% - 40px));
     margin: 0 auto;
@@ -768,6 +1099,10 @@ p {
   }
 
   .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .atelier-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -788,8 +1123,37 @@ p {
   .story-grid,
   .contact-grid,
   .stat-row,
-  .feature-grid {
+  .feature-grid,
+  .atelier-grid {
     grid-template-columns: 1fr;
+  }
+
+  .royal-unfurl {
+    min-height: 115vh;
+  }
+
+  .silk-roll {
+    height: 78px;
+  }
+
+  .unfurl-panel {
+    padding: 1.1rem;
+  }
+
+  .unfurl-panel span {
+    position: relative;
+    display: block;
+    left: auto;
+    top: auto;
+    margin-bottom: 0.85rem;
+  }
+
+  .room-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .room-visual {
+    min-height: 260px;
   }
 
   .story-year {

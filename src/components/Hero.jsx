@@ -6,7 +6,7 @@ import useScrollTrigger from "../hooks/useScrollTrigger.js";
 
 function FabricPlane() {
   const meshRef = useRef(null);
-  const geometry = useMemo(() => new THREE.PlaneGeometry(18, 10, 96, 54), []);
+  const geometry = useMemo(() => new THREE.PlaneGeometry(18, 10, 64, 36), []);
 
   useFrame(({ clock, pointer }) => {
     const mesh = meshRef.current;
@@ -59,9 +59,10 @@ export default function Hero() {
       scrollTrigger: {
         trigger: rootRef.current,
         start: "top top",
-        end: "+=200%",
+        end: "+=170%",
         pin: true,
-        scrub: 1.5,
+        scrub: 0.75,
+        anticipatePin: 1,
       },
     });
 
@@ -70,7 +71,7 @@ export default function Hero() {
       .from(".hero-line-left", { xPercent: -120, opacity: 0 }, "<.2")
       .from(".hero-line-right", { xPercent: 120, opacity: 0 }, "<")
       .from(".hero-subtitle, .hero-actions, .scroll-spool", { y: 42, opacity: 0, stagger: 0.16 })
-      .to(".hero-canvas", { yPercent: 16, scale: 1.08 }, 0);
+      .to(".hero-canvas", { yPercent: 10, scale: 1.045, force3D: true }, 0);
 
     ScrollTrigger.matchMedia({
       "(max-width: 767px)": () => {

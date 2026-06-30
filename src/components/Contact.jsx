@@ -11,7 +11,7 @@ export default function Contact() {
     gsap.from(".contact-watermark", {
       letterSpacing: "0.8em",
       opacity: 0,
-      scrollTrigger: { trigger: rootRef.current, start: "top 70%", end: "top 30%", scrub: 1.2 },
+      scrollTrigger: { trigger: rootRef.current, start: "top 70%", end: "top 30%", scrub: 0.55 },
     });
     gsap.from(".contact-info > *, .contact-form > *", {
       opacity: 0,
